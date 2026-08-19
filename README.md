@@ -1,5 +1,6 @@
 # midi-bass-controller
-
+the text below is outdated, i built a new controller, which uses a teensy 4.1, fsr strips beneath the softpots and other improvements...
+-------------------------------------------------------------------------
 sloppy demo: https://youtu.be/ki9qpNeXnOU
 
 ok, here is an overview of the parts you will need for this:
