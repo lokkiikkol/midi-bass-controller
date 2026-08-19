@@ -882,7 +882,7 @@ leds_ws.show();
       momentary_channel = current_channel;
       
       if ((current_channel < 10)) usbMIDI.sendControlChange(TOGGLE_CC + fx_nr + (current_channel*4) ,MAX_VAL,fx_channel + 1);
-      else if (fx_nr) usbMIDI.sendControlChange(TOGGLE_CC + fx_nr + (current_channel*4) ,MAX_VAL,1);
+      else if (fx_nr) usbMIDI.sendControlChange(TOGGLE_CC + fx_nr + (current_channel*4) ,MAX_VAL,fx_channel + 1);
       if (fx_nr == 2) usbMIDI.sendControlChange(TOGGLE_CC + fx_nr,MAX_VAL,fx_channel + 1);
       
       mouse_old = 1;
