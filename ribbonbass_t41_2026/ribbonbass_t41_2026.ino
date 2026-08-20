@@ -4265,42 +4265,57 @@ fsr_Read[0] = analogRead(fsr_Pins[0])>>2;
 if (channel_Mode && play_channel5 && !noteon_channel5) {
 noteon_channel5 = 1;
 if (string_Active[0]) {
+
 if (!dub_mode && (c != 3)) usbMIDI.sendNoteOn(active_Note[0],velocity,9);
-else usbMIDI.sendNoteOn(active_Note[0],velocity,ADD_ON_CHANNEL);
+else if (dub_mode) usbMIDI.sendNoteOn(active_Note[0],velocity,ADD_ON_CHANNEL);
+
 }
 if (string_Active[1]) {
+
 if (!dub_mode && (c != 3)) usbMIDI.sendNoteOn(active_Note[1],velocity,9);
-else usbMIDI.sendNoteOn(active_Note[1],velocity,ADD_ON_CHANNEL);
+else if (dub_mode) usbMIDI.sendNoteOn(active_Note[1],velocity,ADD_ON_CHANNEL);
+
 }
 if (string_Active[2]) {
+
 if (!dub_mode && (c != 3)) usbMIDI.sendNoteOn(active_Note[2],velocity,9);
-else usbMIDI.sendNoteOn(active_Note[2],velocity,ADD_ON_CHANNEL);
+else if (dub_mode) usbMIDI.sendNoteOn(active_Note[2],velocity,ADD_ON_CHANNEL);
 
 }
 if (string_Active[3]) {
+
 if (!dub_mode && (c != 3)) usbMIDI.sendNoteOn(active_Note[3],velocity,9);
-else usbMIDI.sendNoteOn(active_Note[3],velocity,ADD_ON_CHANNEL);
+else if (dub_mode) usbMIDI.sendNoteOn(active_Note[3],velocity,ADD_ON_CHANNEL);
 }
+
 }
 
 if (channel_Mode && !play_channel5 && noteon_channel5) {
   noteon_channel5 = 0;
 if (string_Active[0]) {
+
 if (!dub_mode && (c != 3)) usbMIDI.sendNoteOff(active_Note[0],0,9);
-else usbMIDI.sendNoteOff(active_Note[0],0,ADD_ON_CHANNEL);
+else if (dub_mode) usbMIDI.sendNoteOff(active_Note[0],0,ADD_ON_CHANNEL);
 }
+
 if (string_Active[1]) {
+
 if (!dub_mode && (c != 3)) usbMIDI.sendNoteOff(active_Note[1],0,9);
-else usbMIDI.sendNoteOff(active_Note[1],0,ADD_ON_CHANNEL);
+else if (dub_mode) usbMIDI.sendNoteOff(active_Note[1],0,ADD_ON_CHANNEL);
 }
+
 if (string_Active[2]) {
+
 if (!dub_mode && (c != 3)) usbMIDI.sendNoteOff(active_Note[2],0,9);
-else usbMIDI.sendNoteOff(active_Note[2],0,ADD_ON_CHANNEL);
+else if (dub_mode) usbMIDI.sendNoteOff(active_Note[2],0,ADD_ON_CHANNEL);
 }
+
 if (string_Active[3]) {
+
 if (!dub_mode && (c != 3)) usbMIDI.sendNoteOff(active_Note[3],0,9);
-else usbMIDI.sendNoteOff(active_Note[3],0,ADD_ON_CHANNEL);
+else if (dub_mode) usbMIDI.sendNoteOff(active_Note[3],0,ADD_ON_CHANNEL);
 } 
+
 }
 /*if (debug > 300) {
   debug = 0;
