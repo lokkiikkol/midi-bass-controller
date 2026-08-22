@@ -2327,10 +2327,12 @@ usbMIDI.sendProgramChange(vpc_nr,2,3); //send program change on port 4 channel 2
 //reroute to cable one, since only the first 5 channels are used there i think...
         sendToMacMini(type, data1, data2, channel, 1);
         if (tooro >= 0) midilist[tooro]->send(type, data1, data2, channel);
+         if (type == 0x90) {
         if ((channel != old_channel) && !vox_fx) {
           ir_channel = 2; //change fx channel for footcontrol, if not in vox-mode
           old_channel = channel;
         }
+         }
       }
  } else if (type == 0xC0) {
  /*  if (blofeld >= 0) {
