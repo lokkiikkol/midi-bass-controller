@@ -1010,11 +1010,11 @@ if (!button_Status[0] && button_Old[0]) {
     //  
     if (!fx_mode) {
       if (!button7_toggle) {
-      //  usbMIDI.sendControlChange(7,127,1,3); //turn on backing "vocals" in element
+      if (keysaxo >= 0) midilist[keysaxo]->sendControlChange(101,127,1,1); //turn on backing "vocals" in element
       //vox_fx = 20;
         button7_toggle = 1;
       } else {
-       // usbMIDI.sendControlChange(7,0,1,3); //turn them off
+       if (keysaxo >= 0) midilist[keysaxo]->sendControlChange(101,0,1,1); //turn them off
       // vox_fx = 0;
         button7_toggle = 0;
       }
