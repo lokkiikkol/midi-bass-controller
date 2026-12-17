@@ -146,7 +146,7 @@ U8X8_SSD1306_128X32_UNIVISION_2ND_HW_I2C u8x8(/* reset=*/ U8X8_PIN_NONE);
 #define FRET_HIGH_BOUND 65 //was 75
 
 #define FSR_ON 165 //on threshold (+ 20 for onset)
-#define FSR_OFF 10
+#define FSR_OFF 40 //don't go to low with that or fsr1 will stay on when not touched
 
 #define ACCUM_READINGS 12
 #define STABLEFRET 20
@@ -948,7 +948,7 @@ if (readTime < 30) {
         if (touchsize < 320) touchsize = 320;
         if (touchsize > 600) touchsize = 600;
         
-        int aftertouch_ring = map(touchsize,320,600,0,16383);
+        int aftertouch_ring = map(touchsize,320,600,2559,16383);
 
         int current_pos = trillSensor.touchLocation(0)/divider;
        // int aftertouch_ring = trillSensor.touchLocation(0);
@@ -1184,6 +1184,13 @@ else if (channel == 1) {
         if (mode > 3) mode = 3;
       }
     }
+       if (type == 0xC0) {
+    byte program = data1;
+    byte channel = data2;
+   // save_Slot = program;
+    //loadSettings(program);
+    usbMIDI.sendProgramChange(program,1);
+  }
 }
 /* else {
  

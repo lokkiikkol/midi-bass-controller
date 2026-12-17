@@ -347,11 +347,12 @@ void setup() {
  // 
  //usbMIDI.begin();
  myusb.begin();
- delay(100);
+// delay(100);
  boottime = 0; 
   //wait another 3 seconds before enumerating the devices, hopefully by now they have settled.
   
   while (boottime < 1100) {
+  //  myusb.Task();
     if (boottime < 100) {
      if (state == 3)  OLED1.drawString(0,4,"WAIT");
       state = 4;
@@ -386,19 +387,24 @@ void setup() {
   }
   OLED1.clear();
   OLED1.setFont(u8x8_font_pxplusibmcgathin_r);
-  OLED1.drawString(0,0,"::::USBMIDI::::");
+  OLED1.drawString(0,0,"::::CONNECTED:::");
   OLED1.drawString(0,1,"----------------");
   OLED2.clear();
   OLED2.setFont(u8x8_font_pxplusibmcgathin_r);
-  OLED2.drawString(0,0,"::::USBMIDI::::");
+  OLED2.drawString(0,0,"::USB-DEVICES:::");
   OLED2.drawString(0,1,"----------------");
   delay(500);
 //delay(10000);
 Serial.println("");
 Serial.println("------------NEW START--------------");
 OLED1.setFont(u8x8_font_pxplusibmcgathin_r);
-for (int i=0; i<8; i++) {
 
+uint32_t usb_start = millis();
+
+while (millis() - usb_start < 5000) {
+  
+for (int i=0; i<8; i++) {
+ myusb.Task();
 if (i < 4) {
   if (midilist[i]->manufacturer() != NULL && midilist[i]->serialNumber() != NULL) {
   //  #ifdef DEBUG
@@ -417,8 +423,9 @@ if (i < 4) {
       
        #endif
        
-       OLED1.drawString(0,i+2,"AxoVox");
+     if (keysaxo == -1) {  OLED1.drawString(0,i+2,"AxoVox");
        OLED1.drawString(9,i+2,String(i).c_str());
+     }
       keysaxo = i;
      
      }
@@ -438,8 +445,9 @@ if (i < 4) {
       Serial.println("here is Pulse2");
       
        #endif
-       OLED1.drawString(0,i+2,"Pulse2");
+       if (pulse2 == -1) {  OLED1.drawString(0,i+2,"Pulse2");
        OLED1.drawString(9,i+2,String(i).c_str());
+       }
       pulse2 = i;
    
      }
@@ -449,8 +457,9 @@ if (i < 4) {
       Serial.println("here is Tooro");
       
        #endif
-       OLED1.drawString(0,i+2,"Tooro");
+       if (tooro == -1) {  OLED1.drawString(0,i+2,"Tooro");
        OLED1.drawString(9,i+2,String(i).c_str());
+       }
       tooro = i;
    
      }
@@ -478,8 +487,9 @@ if (i < 4) {
        #ifdef DEBUG
       Serial.println("here is MIDIBASS!!");
        #endif
-       OLED1.drawString(0,i+2,"M-Bass");
+      if (midibass == -1) {   OLED1.drawString(0,i+2,"M-Bass");
        OLED1.drawString(9,i+2,String(i).c_str());
+      }
       midibass = i;
      
      }
@@ -488,8 +498,9 @@ if (i < 4) {
        #ifdef DEBUG
       Serial.println("here is IRFOOT!!");
        #endif
-       OLED1.drawString(0,i+2,"IR-Foot");
+       if (irfoot == -1) {  OLED1.drawString(0,i+2,"IR-Foot");
        OLED1.drawString(9,i+2,String(i).c_str());
+       }
       irfoot = i;
      
      }
@@ -498,8 +509,9 @@ if (i < 4) {
   #ifdef DEBUG
       Serial.println("here is axodub");
        #endif
-       OLED1.drawString(0,i+2,"AxoDub");
+      if (axodub == -1) {   OLED1.drawString(0,i+2,"AxoDub");
        OLED1.drawString(9,i+2,String(i).c_str());
+      }
       axodub = i;
     
      }
@@ -508,8 +520,9 @@ if (!strcmp(reinterpret_cast<const char *>(midilist[i]->serialNumber()),"MTc537e
 #ifdef DEBUG
       Serial.println("here is the minitaur");
       #endif
-      OLED1.drawString(0,i+2,"Minitaur");
+      if (axodub == -1) {  OLED1.drawString(0,i+2,"Minitaur");
       OLED1.drawString(9,i+2,String(i).c_str());
+      }
       minitaur = i;
       
      }
@@ -532,8 +545,9 @@ if (!strcmp(reinterpret_cast<const char *>(midilist[i]->serialNumber()),"MTc537e
       
        #endif
        
-       OLED2.drawString(0,i-2,"AxoVox");
+      if (keysaxo == -1) {   OLED2.drawString(0,i-2,"AxoVox");
        OLED2.drawString(9,i-2,String(i).c_str());
+      }
       keysaxo = i;
      
      }
@@ -553,8 +567,9 @@ if (!strcmp(reinterpret_cast<const char *>(midilist[i]->serialNumber()),"MTc537e
       Serial.println("here is Pulse2");
       
        #endif
-       OLED2.drawString(0,i-2,"Pulse2");
+      if (pulse2 == -1) {   OLED2.drawString(0,i-2,"Pulse2");
        OLED2.drawString(9,i-2,String(i).c_str());
+      }
       pulse2 = i;
    
      }
@@ -563,8 +578,9 @@ if (!strcmp(reinterpret_cast<const char *>(midilist[i]->serialNumber()),"MTc537e
       Serial.println("here is Tooro");
       
        #endif
-       OLED2.drawString(0,i-2,"Tooro");
+     if (tooro == -1) {    OLED2.drawString(0,i-2,"Tooro");
        OLED2.drawString(9,i-2,String(i).c_str());
+     }
       tooro = i;
    
      }
@@ -593,8 +609,9 @@ if (!strcmp(reinterpret_cast<const char *>(midilist[i]->serialNumber()),"MTc537e
        #ifdef DEBUG
       Serial.println("here is MIDIBASS!!");
        #endif
-       OLED2.drawString(0,i-2,"M-Bass");
+       if (midibass == -1) {  OLED2.drawString(0,i-2,"M-Bass");
        OLED2.drawString(9,i-2,String(i).c_str());
+       }
       midibass = i;
      
      }
@@ -603,8 +620,9 @@ if (!strcmp(reinterpret_cast<const char *>(midilist[i]->serialNumber()),"MTc537e
        #ifdef DEBUG
       Serial.println("here is IRFOOT!!");
        #endif
-       OLED2.drawString(0,i-2,"IR-Foot");
+      if (irfoot == -1) {   OLED2.drawString(0,i-2,"IR-Foot");
        OLED2.drawString(9,i-2,String(i).c_str());
+      }
       irfoot = i;
      
      }
@@ -613,8 +631,9 @@ if (!strcmp(reinterpret_cast<const char *>(midilist[i]->serialNumber()),"MTc537e
   #ifdef DEBUG
       Serial.println("here is axodub");
        #endif
-       OLED2.drawString(0,i-2,"AxoDub");
+      if (axodub == -1) {   OLED2.drawString(0,i-2,"AxoDub");
        OLED2.drawString(9,i-2,String(i).c_str());
+      }
       axodub = i;
     
      }
@@ -623,17 +642,19 @@ if (!strcmp(reinterpret_cast<const char *>(midilist[i]->serialNumber()),"MTc537e
 #ifdef DEBUG
       Serial.println("here is the minitaur");
       #endif
-      OLED2.drawString(0,i-2,"Minitaur");
+      if (minitaur == -1) {  OLED2.drawString(0,i-2,"Minitaur");
       OLED2.drawString(9,i-2,String(i).c_str());
+      }
       minitaur = i;
       
      }
   }
   }
   
-  delay(200);
+ // delay(10);
   }
-delay(1000);
+}
+
   
 Serial.println("------------Finished------------");
 
